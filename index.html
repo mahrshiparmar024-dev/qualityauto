@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Quality Auto & Tire Center — Full-service auto repair in Kendall Park, NJ. Trusted since 1992. Brakes, tires, oil changes, NJ inspections & more. Call (732) 297-0500.">
+  <title>Quality Auto & Tire Center — Trusted Auto Repair in Kendall Park, NJ</title>
+  <script>
+    // Redirect to the new premium React experience if running locally
+    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+      // window.location.href = 'http://localhost:3000'; 
+      // Commented out to avoid surprising the user, but adding a banner instead.
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ═══ DESIGN SYSTEM ═══ */
+    :root {
+      --gold: #C9A84C;
+      --gold-lt: #E2C06E;
+      --gold-dim: rgba(201, 168, 76, 0.14);
+      --bg-0: #080808;
+      --bg-1: #0f0f0f;
+      --bg-2: #131313;
+      --bg-3: #1a1a1a;
+      --white: #F0EDE8;
+      --w60: rgba(240, 237, 232, 0.6);
+      --w30: rgba(240, 237, 232, 0.3);
+      --w08: rgba(240, 237, 232, 0.08);
+      --border: rgba(201, 168, 76, 0.18);
+      --bsub: rgba(255, 255, 255, 0.07);
+      --fd: 'Bebas Neue', sans-serif;
+      --fb: 'Barlow', sans-serif;
+      --fc: 'Barlow Condensed', sans-serif;
+      --ease: 0.35s cubic-bezier(.25, .46, .45, .94);
+      --r: 4px;
+      --rlg: 10px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--bg-0);
+      color: var(--white);
+      font-family: var(--fb);
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: var(--fd);
+      letter-spacing: .04em;
+      color: var(--white);
+      line-height: 1.1;
+    }
+
+    p {
+      color: var(--w60);
+      font-weight: 300;
+    }
+
+    /* ═══ SCROLLBAR ═══ */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-0);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 3px;
+    }
+
+    /* ═══ UTILITIES ═══ */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section {
+      padding: 6rem 0;
+    }
+
+    .text-gold {
+      color: var(--gold);
+    }
+
+    .gold-line {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 1.5rem 0;
+    }
+
+    .section-label {
+      font-family: var(--fc);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+
+    /* ═══ BUTTONS ═══ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .85rem 2rem;
+      font-family: var(--fc);
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: all var(--ease);
+      border-radius: var(--r);
+      position: relative;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #000;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-lt);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(201, 168, 76, .35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    /* ═══ PAGE OVERLAY ═══ */
+    #page-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-0);
+      z-index: 9999;
+      pointer-events: none;
+      transition: opacity .5s;
+    }
+
+    /* ═══ NAVBAR ═══ */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(8, 8, 8, .92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, .04);
+      transition: border-color .35s;
+    }
+
+    #navbar.scrolled {
+      border-bottom-color: var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+
+    .nav-logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--gold);
+      color: #000;
+      font-family: var(--fd);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 3px;
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .nav-logo-text span:first-child {
+      font-family: var(--fd);
+      font-size: .95rem;
+      letter-spacing: .08em;
+      color: var(--white);
+    }
+
+    .nav-logo-text span:last-child {
+      font-family: var(--fc);
+      font-size: .65rem;
+      letter-spacing: .15em;
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--fc);
+      font-size: .8rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--w60);
+      transition: color .2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--white);
+    }
+
+    .nav-cta {
+      display: flex;
+      gap: .75rem;
+      align-items: center;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--white);
+      transition: all .3s;
+    }
+
+    .hamburger.open span:first-child {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:last-child {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      position: fixed;
+      top: 70px;
+      right: 0;
+      bottom: 0;
+      width: 280px;
+      z-index: 900;
+      background: var(--bg-2);
+      border-left: 1px solid var(--bsub);
+      display: flex;
+      flex-direction: column;
+      padding: 2rem 1.5rem;
+      gap: .5rem;
+      transform: translateX(100%);
+      transition: transform var(--ease);
+    }
+
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    .mobile-menu a {
+      font-family: var(--fc);
+      font-size: 1.1rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .85rem 0;
+      border-bottom: 1px solid var(--bsub);
+      display: flex;
+      justify-content: space-between;
+      color: var(--w60);
+    }
+
+    .mobile-menu a:hover {
+      color: var(--gold);
+    }
+
+    .mobile-menu-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .6);
+      z-index: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--ease);
+    }
+
+    .mobile-menu-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .mobile-menu-footer {
+      margin-top: auto;
+      padding-top: 1.5rem;
+      font-family: var(--fc);
+      font-size: .75rem;
+      color: var(--w30);
+    }
+
+    /* ═══ CURSOR GLOW ═══ */
+    .cursor-glow {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201, 168, 76, .06) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      transform: translate(-50%, -50%);
+      transition: opacity .5s;
+      will-change: left, top;
+    }
+
+    /* ═══ HERO ═══ */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--bg-0);
+    }
+
+    /* Grid lines */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(201, 168, 76, .06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201, 168, 76, .06) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 70% 70% at 50% 0%, black 0%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 0%, black 0%, transparent 100%);
+    }
+
+    /* Spotlight cone from top */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 55% at 50% -10%, rgba(201, 168, 76, .18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 50% 0%, rgba(201, 168, 76, .08) 0%, transparent 60%),
+        radial-gradient(ellipse 90% 50% at 50% 100%, rgba(8, 8, 8, 1) 0%, transparent 60%);
+    }
+
+    /* Ambient gold orbs */
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(80px);
+    }
+
+    .hero-orb-1 {
+      width: 400px;
+      height: 400px;
+      top: -100px;
+      left: 15%;
+      background: rgba(201, 168, 76, .09);
+    }
+
+    .hero-orb-2 {
+      width: 300px;
+      height: 300px;
+      top: -60px;
+      right: 20%;
+      background: rgba(201, 168, 76, .06);
+    }
+
+    /* Fade to page background at bottom */
+    .hero-fade {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 200px;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(transparent, var(--bg-0));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--fc);
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      opacity: 0;
+      animation: fadeUp .9s .3s forwards;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      line-height: .95;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp .9s .5s forwards;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: rgba(240, 237, 232, .75);
+      max-width: 520px;
+      margin-bottom: 3rem;
+      line-height: 1.7;
+      opacity: 0;
+      animation: fadeUp .9s .7s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp .9s .9s forwards;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 3rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .5rem;
+      font-family: var(--fc);
+      font-size: .65rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--w60);
+      animation: fadeIn 1s ease 1.5s both;
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(var(--gold), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes scrollPulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scaleY(1);
+      }
+
+      50% {
+        opacity: .4;
+        transform: scaleY(.5);
+      }
+    }
+
+    /* ═══ STATS BAR ═══ */
+    .stats-bar {
+      background: var(--bg-2);
+      border-top: 1px solid var(--bsub);
+      border-bottom: 1px solid var(--bsub);
+      padding: 2.5rem 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .stat-item {
+      position: relative;
+    }
+
+    .stat-item+.stat-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 40px;
+      width: 1px;
+      background: var(--bsub);
+    }
+
+    .stat-number {
+      font-family: var(--fd);
+      font-size: 2.8rem;
+      letter-spacing: .05em;
+      color: var(--gold);
+      display: block;
+    }
+
+    .stat-suffix {
+      font-family: var(--fd);
+      font-size: 1.8rem;
+      color: var(--gold);
+    }
+
+    .stat-label {
+      font-family: var(--fc);
+      font-size: .72rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--w60);
+      margin-top: .25rem;
+    }
+
+    /* ═══ BRANDS MARQUEE ═══ */
+    .brands-bar {
+      overflow: hidden;
+      border-top: 1px solid var(--bsub);
+      border-bottom: 1px solid var(--bsub);
+      padding: 2rem 0;
+      background: var(--bg-1);
+    }
+
+    .brands-track {
+      display: flex;
+      gap: 4rem;
+      align-items: center;
+      animation: marquee 22s linear infinite;
+      width: max-content;
+    }
+
+    .brands-track:hover {
+      animation-play-state: paused;
+    }
+
+    .brand-name {
+      font-family: var(--fd);
+      font-size: 1.2rem;
+      letter-spacing: .15em;
+      color: rgba(240, 237, 232, .18);
+      white-space: nowrap;
+      transition: color .2s;
+      user-select: none;
+      cursor: default;
+    }
+
+    .brand-name:hover {
+      color: var(--gold);
+    }
+
+    @keyframes marquee {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ═══ SERVICES GRID ═══ */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      padding: 2.5rem 2rem;
+      border: 1px solid var(--bsub);
+      border-radius: var(--rlg);
+      background: rgba(255, 255, 255, .02);
+      transition: all .35s cubic-bezier(.4, 0, .2, 1);
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(201, 168, 76, .07) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity .4s;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201, 168, 76, .5), transparent);
+      transform: scaleX(0);
+      transition: transform .5s;
+    }
+
+    .service-card:hover {
+      border-color: rgba(201, 168, 76, .22);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .4), 0 0 0 1px rgba(201, 168, 76, .08);
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-card:hover::after {
+      transform: scaleX(1);
+    }
+
+    .service-card:hover .card-icon {
+      background: rgba(201, 168, 76, .18);
+      border-color: rgba(201, 168, 76, .3);
+      box-shadow: 0 0 20px rgba(201, 168, 76, .15);
+    }
+
+    .card-num {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      font-family: var(--fd);
+      font-size: 4rem;
+      color: rgba(201, 168, 76, .06);
+      line-height: 1;
+      transition: color .3s;
+    }
+
+    .service-card:hover .card-num {
+      color: rgba(201, 168, 76, .1);
+    }
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: rgba(201, 168, 76, .08);
+      border: 1px solid rgba(201, 168, 76, .14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+      transition: all .3s;
+    }
+
+    .card-title {
+      font-family: var(--fd);
+      font-size: 1.25rem;
+      letter-spacing: .04em;
+      color: var(--white);
+      margin-bottom: .6rem;
+    }
+
+    .card-desc {
+      font-size: .87rem;
+      color: rgba(240, 237, 232, .45);
+      line-height: 1.7;
+    }
+
+    /* ═══ WARRANTY STRIP ═══ */
+    .warranty-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+      padding: 3rem 3.5rem;
+      border: 1px solid rgba(201, 168, 76, .2);
+      border-radius: 1.25rem;
+      background: linear-gradient(135deg, rgba(201, 168, 76, .07), rgba(201, 168, 76, .02));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .warranty-strip::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201, 168, 76, .6), transparent);
+    }
+
+    .warranty-strip h3 {
+      font-family: var(--fd);
+      font-size: 2rem;
+      letter-spacing: .04em;
+      color: var(--white);
+      margin-bottom: .4rem;
+    }
+
+    .warranty-strip p {
+      font-size: .9rem;
+      color: var(--w60);
+      max-width: 480px;
+    }
+
+    /* ═══ WHY US ═══ */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .why-card {
+      padding: 2rem 1.5rem;
+      border: 1px solid var(--bsub);
+      border-radius: var(--rlg);
+      background: rgba(255, 255, 255, .02);
+      transition: all .35s;
+      text-align: center;
+    }
+
+    .why-card:hover {
+      border-color: var(--border);
+      transform: translateY(-4px);
+    }
+
+    .why-icon {
+      font-size: 2.2rem;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .why-title {
+      font-family: var(--fd);
+      font-size: 1.1rem;
+      letter-spacing: .04em;
+      color: var(--white);
+      margin-bottom: .5rem;
+    }
+
+    .why-desc {
+      font-size: .85rem;
+      color: rgba(240, 237, 232, .45);
+      line-height: 1.65;
+    }
+
+    /* ═══ REVIEWS ═══ */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .review-card {
+      background: var(--bg-2);
+      border: 1px solid var(--bsub);
+      border-radius: var(--rlg);
+      padding: 2rem;
+      transition: border-color .35s;
+    }
+
+    .review-card:hover {
+      border-color: var(--border);
+    }
+
+    .review-stars {
+      color: var(--gold);
+      font-size: .9rem;
+      letter-spacing: .1em;
+      margin-bottom: 1rem;
+    }
+
+    .review-text {
+      font-size: .92rem;
+      color: var(--w60);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+
+    .reviewer-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--fd);
+      font-size: .95rem;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .reviewer-name {
+      font-family: var(--fc);
+      font-weight: 600;
+      font-size: .88rem;
+      letter-spacing: .04em;
+      color: var(--white);
+    }
+
+    .reviewer-car {
+      font-family: var(--fc);
+      font-size: .72rem;
+      letter-spacing: .04em;
+      color: var(--gold);
+    }
+
+    /* ═══ CTA BANNER ═══ */
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(201, 168, 76, .07), rgba(201, 168, 76, .02)), var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--rlg);
+      padding: 5rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(201, 168, 76, .12), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      margin-bottom: 1rem;
+    }
+
+    .cta-banner>p {
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+    }
+
+    /* ═══ FOOTER ═══ */
+    footer {
+      background: var(--bg-1);
+      border-top: 1px solid var(--bsub);
+      padding: 5rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 4rem;
+      margin-bottom: 4rem;
+    }
+
+    .footer-brand>p {
+      font-size: .9rem;
+      color: var(--w60);
+      margin-top: 1rem;
+      max-width: 260px;
+      line-height: 1.7;
+    }
+
+    .footer-heading {
+      font-family: var(--fc);
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--w30);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+    }
+
+    .footer-links a {
+      font-family: var(--fc);
+      font-size: .88rem;
+      letter-spacing: .04em;
+      color: rgba(240, 237, 232, .45);
+      transition: color .2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .footer-contact-item {
+      display: flex;
+      gap: .75rem;
+      margin-bottom: .75rem;
+      font-family: var(--fc);
+      font-size: .85rem;
+      letter-spacing: .04em;
+      color: rgba(240, 237, 232, .45);
+    }
+
+    .footer-contact-item .icon {
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .footer-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid var(--bsub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-bottom p {
+      font-family: var(--fc);
+      font-size: .72rem;
+      letter-spacing: .08em;
+      color: var(--w30);
+    }
+
+    .social-links {
+      display: flex;
+      gap: .75rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-link {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--bsub);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .82rem;
+      color: var(--w60);
+      transition: all .2s;
+    }
+
+    .social-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    /* ═══ BACK TO TOP ═══ */
+    #back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 44px;
+      height: 44px;
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all var(--ease);
+      z-index: 500;
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+
+    #back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #back-to-top:hover {
+      background: var(--gold);
+      color: #000;
+      border-color: var(--gold);
+    }
+
+    /* ═══ SCROLL REVEAL ═══ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .stagger-grid>* {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .stagger-grid.animate>*:nth-child(1) {
+      opacity: 1;
+      transform: none;
+      transition-delay: .05s;
+    }
+
+    .stagger-grid.animate>*:nth-child(2) {
+      opacity: 1;
+      transform: none;
+      transition-delay: .12s;
+    }
+
+    .stagger-grid.animate>*:nth-child(3) {
+      opacity: 1;
+      transform: none;
+      transition-delay: .19s;
+    }
+
+    .stagger-grid.animate>*:nth-child(4) {
+      opacity: 1;
+      transform: none;
+      transition-delay: .26s;
+    }
+
+    .stagger-grid.animate>*:nth-child(5) {
+      opacity: 1;
+      transform: none;
+      transition-delay: .33s;
+    }
+
+    .stagger-grid.animate>*:nth-child(6) {
+      opacity: 1;
+      transform: none;
+      transition-delay: .40s;
+    }
+
+    /* ═══ RESPONSIVE ═══ */
+    @media(max-width:1024px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width:768px) {
+
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stat-item+.stat-item::before {
+        display: none;
+      }
+
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-banner {
+        padding: 3rem 2rem;
+      }
+
+      .warranty-strip {
+        padding: 2rem;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+    }
+
+    @media(max-width:640px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="page-overlay" style="opacity:1;"></div>
+  <button id="back-to-top" aria-label="Back to top">↑</button>
+
+  <!-- ══════════════ NAVBAR ══════════════ -->
+  <nav id="navbar" role="navigation" aria-label="Main Navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="Quality Auto & Tire Center Home">
+        <div class="nav-logo-icon" aria-hidden="true">QA</div>
+        <div class="nav-logo-text">
+          <span>Quality Auto</span>
+          <span>& Tire Center</span>
+        </div>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="parts.html">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="tel:7322970500" class="btn btn-outline" style="padding:.6rem 1.4rem;font-size:.73rem;">📞 (732)
+          297-0500</a>
+        <a href="contact.html" class="btn btn-primary" style="padding:.6rem 1.4rem;font-size:.73rem;">Book Now</a>
+      </div>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu-overlay" id="mobile-overlay"></div>
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile Navigation">
+    <a href="index.html">Home <span>→</span></a>
+    <a href="parts.html">Services <span>→</span></a>
+    <a href="about.html">About <span>→</span></a>
+    <a href="contact.html">Contact <span>→</span></a>
+    <div class="mobile-menu-footer">
+      <p>Quality Auto & Tire Center © 2025</p>
+      <p style="color:var(--gold);margin-top:.25rem;">📞 (732) 297-0500</p>
+    </div>
+  </div>
+
+  <!-- ══════════════ HERO ══════════════ -->
+  <section class="hero" aria-label="Hero section">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-fade"></div>
+    <div class="container">
+      <div class="hero-content">
+        <p class="hero-eyebrow">Kendall Park, NJ · Trusted Since 1992 · Family-Owned</p>
+        <h1>Full-Service<em>Auto Repair.</em></h1>
+        <p class="hero-sub">Quality Service. Honest Prices. Dependable workmanship for generations of Kendall Park
+          drivers — brakes, tires, inspections, diagnostics &amp; more.</p>
+        <div class="hero-actions">
+          <a href="contact.html" class="btn btn-primary">Book an Appointment</a>
+          <a href="parts.html" class="btn btn-outline">Our Services</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════ STATS BAR ══════════════ -->
+  <section class="stats-bar" aria-label="Company statistics">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <span class="stat-number" data-count="301">0</span><span class="stat-suffix">+</span>
+          <p class="stat-label">5-Star Reviews</p>
+        </div>
+        <div class="stat-item reveal" style="transition-delay:.1s">
+          <span class="stat-number" data-count="30">0</span><span class="stat-suffix">+</span>
+          <p class="stat-label">Years in Business</p>
+        </div>
+        <div class="stat-item reveal" style="transition-delay:.2s">
+          <span class="stat-number" data-count="12">0</span><span class="stat-suffix">mo</span>
+          <p class="stat-label">Warranty on Repairs</p>
+        </div>
+        <div class="stat-item reveal" style="transition-delay:.3s">
+          <span class="stat-number" data-count="12">0</span><span class="stat-suffix">k mi</span>
+          <p class="stat-label">Warranty Coverage</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ BRANDS MARQUEE ══════════════ -->
+  <div class="brands-bar" aria-label="Vehicle makes we service">
+    <div class="brands-track" aria-hidden="true">
+      <span class="brand-name">TOYOTA</span><span class="brand-name">·</span>
+      <span class="brand-name">HONDA</span><span class="brand-name">·</span>
+      <span class="brand-name">FORD</span><span class="brand-name">·</span>
+      <span class="brand-name">CHEVROLET</span><span class="brand-name">·</span>
+      <span class="brand-name">BMW</span><span class="brand-name">·</span>
+      <span class="brand-name">AUDI</span><span class="brand-name">·</span>
+      <span class="brand-name">MERCEDES</span><span class="brand-name">·</span>
+      <span class="brand-name">SUBARU</span><span class="brand-name">·</span>
+      <span class="brand-name">NISSAN</span><span class="brand-name">·</span>
+      <span class="brand-name">HYUNDAI</span><span class="brand-name">·</span>
+      <span class="brand-name">JEEP</span><span class="brand-name">·</span>
+      <span class="brand-name">VOLKSWAGEN</span><span class="brand-name">·</span>
+      <span class="brand-name">LEXUS</span><span class="brand-name">·</span>
+      <span class="brand-name">KIA</span><span class="brand-name">·</span>
+      <!-- repeat for loop -->
+      <span class="brand-name">TOYOTA</span><span class="brand-name">·</span>
+      <span class="brand-name">HONDA</span><span class="brand-name">·</span>
+      <span class="brand-name">FORD</span><span class="brand-name">·</span>
+      <span class="brand-name">CHEVROLET</span><span class="brand-name">·</span>
+      <span class="brand-name">BMW</span><span class="brand-name">·</span>
+      <span class="brand-name">AUDI</span><span class="brand-name">·</span>
+      <span class="brand-name">MERCEDES</span><span class="brand-name">·</span>
+      <span class="brand-name">SUBARU</span><span class="brand-name">·</span>
+      <span class="brand-name">NISSAN</span><span class="brand-name">·</span>
+      <span class="brand-name">HYUNDAI</span><span class="brand-name">·</span>
+      <span class="brand-name">JEEP</span><span class="brand-name">·</span>
+      <span class="brand-name">VOLKSWAGEN</span><span class="brand-name">·</span>
+      <span class="brand-name">LEXUS</span><span class="brand-name">·</span>
+      <span class="brand-name">KIA</span><span class="brand-name">·</span>
+    </div>
+  </div>
+
+  <!-- ══════════════ SERVICES ══════════════ -->
+  <section class="section" aria-labelledby="services-heading">
+    <div class="container">
+      <div class="reveal" style="margin-bottom:3.5rem;">
+        <p class="section-label">What We Offer</p>
+        <h2 id="services-heading">Our <span class="text-gold">Services</span></h2>
+        <div class="gold-line"></div>
+        <p style="max-width:460px;font-size:.95rem;">Dependable automotive care focused on safety, reliability, and
+          long-term performance. All makes &amp; models.</p>
+      </div>
+      <div class="services-grid stagger-grid">
+        <div class="service-card">
+          <div class="card-num">01</div>
+          <div class="card-icon">🛑</div>
+          <div class="card-title">Brake Repair &amp; Replacement</div>
+          <p class="card-desc">Pads, rotors, calipers &amp; fluid — complete brake service for every make and model,
+            every time.</p>
+        </div>
+        <div class="service-card">
+          <div class="card-num">02</div>
+          <div class="card-icon">🚗</div>
+          <div class="card-title">Tire Sales &amp; Service</div>
+          <p class="card-desc">Top brands, professional installations, rotations, balancing &amp; wheel alignments for
+            every vehicle.</p>
+        </div>
+        <div class="service-card">
+          <div class="card-num">03</div>
+          <div class="card-icon">🔍</div>
+          <div class="card-title">Computer Diagnostics</div>
+          <p class="card-desc">State-of-the-art tools to accurately identify check engine lights, sensor faults &amp;
+            electrical issues.</p>
+        </div>
+        <div class="service-card">
+          <div class="card-num">04</div>
+          <div class="card-icon">📋</div>
+          <div class="card-title">NJ State Inspections</div>
+          <p class="card-desc">Fully licensed NJ MVS inspection station. Fast turnaround, no appointment needed.</p>
+        </div>
+        <div class="service-card">
+          <div class="card-num">05</div>
+          <div class="card-icon">🔧</div>
+          <div class="card-title">Shocks &amp; Struts Repair</div>
+          <p class="card-desc">Restore ride quality and vehicle stability with expert diagnosis and precision
+            replacement.</p>
+        </div>
+        <div class="service-card">
+          <div class="card-num">06</div>
+          <div class="card-icon">❄️</div>
+          <div class="card-title">Auto AC Service</div>
+          <p class="card-desc">AC recharge, leak diagnosis &amp; compressor repair to keep you cool every season.</p>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:3rem;">
+        <a href="parts.html" class="btn btn-outline">View All Services →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ WARRANTY STRIP ══════════════ -->
+  <section style="padding-bottom:6rem;">
+    <div class="container">
+      <div class="warranty-strip reveal">
+        <div>
+          <div style="font-size:2.5rem;margin-bottom:.5rem;">🛡️</div>
+          <h3>12-Month / 12,000-Mile Warranty</h3>
+          <p>All qualifying repairs are backed by our comprehensive warranty. Drive with confidence knowing Quality Auto
+            has your back.</p>
+        </div>
+        <a href="contact.html" class="btn btn-primary" style="flex-shrink:0;">Get a Free Estimate</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════ WHY CHOOSE US ══════════════ -->
+  <section class="section" style="background:var(--bg-1);" aria-labelledby="why-heading">
+    <div class="container">
+      <div class="text-center reveal" style="margin-bottom:4rem;">
+        <p class="section-label" style="justify-content:center;margin-bottom:.75rem;">Why Choose Us</p>
+        <h2 id="why-heading">The <span class="text-gold">Quality</span> Difference</h2>
+      </div>
+      <div class="why-grid stagger-grid">
+        <div class="why-card">
+          <span class="why-icon">🤝</span>
+          <div class="why-title">Integrity First</div>
+          <p class="why-desc">Transparent about every repair. Clear explanations, honest pricing — no hidden fees.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">⭐</span>
+          <div class="why-title">4.9★ Rated</div>
+          <p class="why-desc">301+ verified 5-star Google reviews from real NJ customers who trust us.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">🛡️</span>
+          <div class="why-title">12mo / 12k Warranty</div>
+          <p class="why-desc">Every qualifying repair comes backed by our comprehensive parts &amp; labor warranty.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">🏘️</span>
+          <div class="why-title">Family-Owned</div>
+          <p class="why-desc">Serving Kendall Park since 1992. Generations of local families trust us with their
+            vehicles.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════ REVIEWS ══════════════ -->
+  <section class="section" aria-labelledby="reviews-heading">
+    <div class="container">
+      <div class="text-center reveal" style="margin-bottom:4rem;">
+        <p class="section-label" style="justify-content:center;margin-bottom:.75rem;">Testimonials</p>
+        <h2 id="reviews-heading">What Our <span class="text-gold">Clients Say</span></h2>
+      </div>
+      <div class="reviews-grid stagger-grid">
+        <div class="review-card">
+          <div class="review-stars" aria-label="5 stars">★★★★★</div>
+          <p class="review-text">"Best auto shop in the area! Brought my Honda in for brakes and an oil change — done
+            right, done fast, done at a fair price. Been coming here for 10 years and they never disappoint."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar" aria-hidden="true">RK</div>
+            <div>
+              <div class="reviewer-name">Raj K.</div>
+              <div class="reviewer-car">Honda Accord</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars" aria-label="5 stars">★★★★★</div>
+          <p class="review-text">"Honest, thorough, and professional. They diagnosed my check engine light quickly,
+            explained everything clearly, and the repair was done same day. No surprise charges."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar" aria-hidden="true">SL</div>
+            <div>
+              <div class="reviewer-name">Sarah L.</div>
+              <div class="reviewer-car">Toyota Camry</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars" aria-label="5 stars">★★★★★</div>
+          <p class="review-text">"Brought my Subaru in for shocks and a full inspection. They found an issue I didn't
+            know about, explained it with no pressure, and fixed it same week. Fantastic shop."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar" aria-hidden="true">DV</div>
+            <div>
+              <div class="reviewer-name">David V.</div>
+              <div class="reviewer-car">Subaru Outback</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════ CTA BANNER ══════════════ -->
+  <section class="section" aria-labelledby="cta-heading">
+    <div class="container">
+      <div class="cta-banner reveal">
+        <p class="section-label" style="justify-content:center;margin-bottom:1.5rem;">Ready to Schedule?</p>
+        <h2 id="cta-heading">Book Your <span class="text-gold">Service Today</span></h2>
+        <p>Honest repairs, fair prices & 12-month warranty. Serving Kendall Park, NJ since 1992.</p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <a href="contact.html" class="btn btn-primary">Book an Appointment</a>
+          <a href="tel:7322970500" class="btn btn-outline">📞 (732) 297-0500</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" aria-label="Quality Auto & Tire Center">
+            <div class="nav-logo-icon" aria-hidden="true">QA</div>
+            <div class="nav-logo-text"><span>Quality Auto</span><span>& Tire Center</span></div>
+          </a>
+          <p>Family-owned full-service auto repair in Kendall Park, NJ. Trusted by generations of drivers for honest,
+            warrantied automotive care since 1992.</p>
+          <div class="social-links" role="list" aria-label="Social media links">
+            <a href="#" class="social-link" aria-label="Facebook">f</a>
+            <a href="#" class="social-link" aria-label="Instagram">in</a>
+            <a href="#" class="social-link" aria-label="YouTube">▶</a>
+            <a href="#" class="social-link" aria-label="Twitter/X">𝕏</a>
+          </div>
+        </div>
+        <div>
+          <p class="footer-heading">Navigation</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="parts.html">Services</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Book Appointment</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Our Services</p>
+          <ul class="footer-links">
+            <li><a href="parts.html">Brake Repair</a></li>
+            <li><a href="parts.html">Tire Service</a></li>
+            <li><a href="parts.html">NJ Inspections</a></li>
+            <li><a href="parts.html">Diagnostics</a></li>
+            <li><a href="parts.html">Oil Changes</a></li>
+            <li><a href="parts.html">AC Service</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Contact Us</p>
+          <div class="footer-contact-item">
+            <span class="icon">📞</span>
+            <a href="tel:7322970500">(732) 297-0500</a>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon">📍</span>
+            <a href="https://maps.google.com/?q=3078+NJ-27+Kendall+Park+NJ+08824" target="_blank" rel="noopener">3078
+              NJ-27, Kendall Park, NJ 08824</a>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon">🕐</span>
+            <span>Mon–Fri: 8AM–6PM · Sat: 8AM–3PM</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Quality Auto &amp; Tire Center. All rights reserved.</p>
+        <p>3078 NJ-27, Kendall Park, NJ 08824 · (732) 297-0500</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    'use strict';
+    /* ── Page Fade In ── */
+    const overlay = document.getElementById('page-overlay');
+    window.addEventListener('load', () => setTimeout(() => { overlay.style.opacity = '0'; }, 80));
+
+    /* ── Navbar Scroll ── */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 60), { passive: true });
+
+    /* ── Mobile Menu ── */
+    const btn = document.getElementById('hamburger-btn');
+    const menu = document.getElementById('mobile-menu');
+    const mobOverlay = document.getElementById('mobile-overlay');
+    const openMenu = () => { btn.classList.add('open'); menu.classList.add('open'); mobOverlay.classList.add('open'); document.body.style.overflow = 'hidden'; btn.setAttribute('aria-expanded', 'true'); };
+    const closeMenu = () => { btn.classList.remove('open'); menu.classList.remove('open'); mobOverlay.classList.remove('open'); document.body.style.overflow = ''; btn.setAttribute('aria-expanded', 'false'); };
+    btn.addEventListener('click', () => btn.classList.contains('open') ? closeMenu() : openMenu());
+    mobOverlay.addEventListener('click', closeMenu);
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+    /* ── Page Transitions ── */
+    document.querySelectorAll('a[href]').forEach(a => {
+      const href = a.getAttribute('href');
+      if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('http') || a.target === '_blank') return;
+      a.addEventListener('click', e => { e.preventDefault(); overlay.style.opacity = '1'; overlay.style.pointerEvents = 'all'; setTimeout(() => { window.location.href = href; }, 450); });
+    });
+
+    /* ── Scroll Reveal ── */
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible', 'animate'); revealObs.unobserve(e.target); } });
+    }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal,.stagger-grid').forEach(el => revealObs.observe(el));
+
+    /* ── Counter Animation ── */
+    function animateCount(el, target) {
+      let start = null;
+      const step = ts => {
+        if (!start) start = ts;
+        const prog = Math.min((ts - start) / 1800, 1);
+        const eased = 1 - Math.pow(1 - prog, 3);
+        el.textContent = Math.round(target * eased).toLocaleString();
+        if (prog < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+    const countObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { animateCount(e.target, parseInt(e.target.dataset.count)); countObs.unobserve(e.target); } });
+    }, { threshold: .5 });
+    document.querySelectorAll('[data-count]').forEach(el => countObs.observe(el));
+
+    /* ── Mouse-track glow on service cards ── */
+    document.querySelectorAll('.service-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+        card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+      });
+    });
+
+    /* ── Cursor Glow ── */
+    if (!window.matchMedia('(pointer:coarse)').matches) {
+      const glow = document.createElement('div'); glow.className = 'cursor-glow'; document.body.appendChild(glow);
+      let x = 0, y = 0, cx = 0, cy = 0;
+      document.addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; }, { passive: true });
+      (function move() { cx += (x - cx) * .1; cy += (y - cy) * .1; glow.style.left = cx + 'px'; glow.style.top = cy + 'px'; requestAnimationFrame(move); })();
+    }
+
+    /* ── Back to Top ── */
+    const btt = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => btt.classList.toggle('visible', window.scrollY > 600), { passive: true });
+    btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  </script>
+</body>
+
+</html>

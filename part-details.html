@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Premium auto part details — Quality Auto Parts">
+  <title>Part Details — Quality Auto Parts</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/navbar.css">
+  <link rel="stylesheet" href="../styles/animations.css">
+  <link rel="stylesheet" href="../styles/responsive.css">
+
+  <style>
+    /* ── Detail Layout ── */
+    .detail-page { padding-top: 100px; }
+    .detail-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      padding: 3rem 0 5rem;
+      align-items: start;
+    }
+
+    /* ── Gallery ── */
+    .gallery-main {
+      position: sticky;
+      top: 100px;
+    }
+    .gallery-swiper {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+    }
+    .gallery-swiper img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      cursor: zoom-in;
+    }
+    .gallery-thumbs {
+      margin-top: 1rem;
+    }
+    .gallery-thumbs .swiper-slide {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: border-color var(--transition-fast);
+      aspect-ratio: 4/3;
+      background: var(--bg-card);
+    }
+    .gallery-thumbs .swiper-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .gallery-thumbs .swiper-slide-thumb-active {
+      border-color: var(--gold);
+    }
+    .gallery-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.75rem;
+    }
+
+    /* ── Detail Info ── */
+    .detail-info {}
+    .detail-type {
+      font-family: var(--font-condensed);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .detail-name {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+    .detail-price-row {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+      padding: 1.25rem 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .detail-price {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+    }
+    .detail-desc {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--white-dim);
+      margin-bottom: 2rem;
+    }
+
+    /* Compatibility */
+    .compat-section {
+      margin-bottom: 2rem;
+    }
+    .compat-title {
+      font-family: var(--font-condensed);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      margin-bottom: 0.75rem;
+    }
+    #part-compatibility { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    /* Action Buttons */
+    .detail-actions {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .detail-actions .btn { flex: 1; min-width: 140px; justify-content: center; }
+
+    /* Specs Table */
+    .specs-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+    .specs-header {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-condensed);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+    }
+    .spec-row {
+      display: flex;
+      padding: 0.85rem 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .spec-row:last-child { border-bottom: none; }
+    .spec-key {
+      font-family: var(--font-condensed);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      color: var(--white-dim);
+      width: 45%;
+      flex-shrink: 0;
+    }
+    .spec-val {
+      font-family: var(--font-condensed);
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    /* Guarantee Strip */
+    .guarantee-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .guarantee-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-condensed);
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      color: var(--white-dim);
+    }
+    .guarantee-item .gicon { font-size: 1.2rem; flex-shrink: 0; }
+
+    /* ── Related Parts ── */
+    .related-section {
+      padding: 5rem 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* ── Quote Modal ── */
+    .modal h3 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .modal-close-btn {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: none;
+      border: 1px solid var(--border-subtle);
+      color: var(--white-dim);
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition-fast);
+    }
+    .modal-close-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── Loading / Not Found ── */
+    .detail-loading {
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .detail-hero { grid-template-columns: 1fr; gap: 2rem; }
+      .gallery-main { position: static; }
+      .gallery-swiper img { height: 300px; }
+      .guarantee-strip { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .detail-price-row { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="page-overlay"></div>
+
+<!-- ══════════════ NAVBAR ══════════════ -->
+<nav id="navbar" role="navigation" aria-label="Main Navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="Quality Auto Parts Home">
+      <div class="nav-logo-icon">QA</div>
+      <div class="nav-logo-text">
+        <span>Quality Auto</span>
+        <span>Premium Parts</span>
+      </div>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="parts.html" class="active">Parts</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="parts.html" class="btn btn-outline" style="padding:0.6rem 1.4rem;font-size:0.75rem;">Browse Parts</a>
+      <a href="contact.html" class="btn btn-primary" style="padding:0.6rem 1.4rem;font-size:0.75rem;">Get Quote</a>
+    </div>
+    <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu-overlay" id="mobile-overlay"></div>
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile Navigation">
+  <a href="index.html">Home <span>→</span></a>
+  <a href="parts.html">Parts <span>→</span></a>
+  <a href="about.html">About <span>→</span></a>
+  <a href="contact.html">Contact <span>→</span></a>
+  <div class="mobile-menu-footer"><p>Quality Auto Parts © 2025</p></div>
+</div>
+
+<!-- ══════════════ MAIN CONTENT ══════════════ -->
+<main class="detail-page" role="main">
+  <div class="container">
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="Breadcrumb" style="padding-top:1.5rem;">
+      <a href="index.html">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <a href="parts.html">Parts</a>
+      <span class="breadcrumb-sep">/</span>
+      <span id="breadcrumb-part" aria-current="page">Loading...</span>
+    </nav>
+
+    <!-- Loading State -->
+    <div id="part-loading" class="detail-loading" aria-live="polite" aria-label="Loading part details">
+      <div class="spinner"></div>
+      <p style="font-family:var(--font-condensed);letter-spacing:0.1em;color:var(--white-dim);">Loading part details...</p>
+    </div>
+
+    <!-- Not Found -->
+    <div id="part-not-found" class="detail-loading hidden" aria-live="polite">
+      <div style="font-size:3rem;margin-bottom:0.5rem">⚙️</div>
+      <h2 style="font-size:2rem;">Part Not Found</h2>
+      <p>This part doesn't exist or has been removed.</p>
+      <a href="parts.html" class="btn btn-primary" style="margin-top:1.5rem">Browse All Parts</a>
+    </div>
+
+    <!-- Part Detail Content -->
+    <div id="part-detail-content" class="hidden">
+      <div class="detail-hero">
+
+        <!-- ── IMAGE GALLERY ── -->
+        <div class="gallery-main">
+          <div class="swiper gallery-swiper" role="region" aria-label="Part image gallery">
+            <div class="swiper-wrapper" id="gallery-wrapper">
+              <!-- Populated by part-detail.js -->
+            </div>
+            <div class="swiper-pagination gallery-pagination" style="position:static;margin-top:0.75rem;"></div>
+          </div>
+
+          <!-- Thumbnails -->
+          <div class="swiper gallery-thumbs" style="margin-top:1rem;">
+            <div class="swiper-wrapper" id="thumb-wrapper">
+              <!-- Populated by part-detail.js -->
+            </div>
+          </div>
+
+          <div class="gallery-controls">
+            <button class="swiper-button-prev gallery-prev" style="position:static;width:36px;height:36px;margin:0;" aria-label="Previous image"></button>
+            <button class="swiper-button-next gallery-next" style="position:static;width:36px;height:36px;margin:0;" aria-label="Next image"></button>
+          </div>
+        </div>
+
+        <!-- ── DETAIL INFO ── -->
+        <div class="detail-info">
+          <!-- Badge -->
+          <div id="part-badge" class="card-badge hidden" style="position:static;display:inline-block;margin-bottom:1rem;"></div>
+
+          <p class="detail-type" id="part-type">—</p>
+          <h1 class="detail-name" id="part-name">Loading...</h1>
+
+          <div class="detail-price-row">
+            <div>
+              <p style="font-family:var(--font-condensed);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--white-dim);margin-bottom:0.2rem;">Starting Price</p>
+              <div class="detail-price" id="part-price" aria-label="Part price">—</div>
+            </div>
+            <div style="border-left:1px solid var(--border-subtle);padding-left:1.5rem;">
+              <p style="font-family:var(--font-condensed);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--white-dim);margin-bottom:0.2rem;">Availability</p>
+              <p style="font-family:var(--font-condensed);font-size:0.9rem;color:#4ade80;letter-spacing:0.05em;">✓ In Stock</p>
+            </div>
+          </div>
+
+          <p class="detail-desc" id="part-description">—</p>
+
+          <!-- Compatibility -->
+          <div class="compat-section">
+            <p class="compat-title">Compatible Brands</p>
+            <div id="part-compatibility"></div>
+          </div>
+
+          <!-- Actions -->
+          <div class="detail-actions">
+            <button
+              class="btn btn-primary"
+              data-modal="quote"
+              aria-label="Request quote for this part"
+            >
+              📋 Request Quote
+            </button>
+            <button
+              class="btn btn-outline"
+              data-cart-btn
+              data-part-name=""
+              aria-label="Add to cart"
+              id="add-to-cart-btn"
+            >
+              + Add to Quote
+            </button>
+          </div>
+
+          <!-- Specs -->
+          <div class="specs-section" aria-label="Part specifications">
+            <div class="specs-header">Technical Specifications</div>
+            <div id="part-specs">
+              <!-- Populated by part-detail.js -->
+            </div>
+          </div>
+
+          <!-- Guarantees -->
+          <div class="guarantee-strip" role="list">
+            <div class="guarantee-item" role="listitem">
+              <span class="gicon" aria-hidden="true">🏆</span>
+              <span>Quality Assured</span>
+            </div>
+            <div class="guarantee-item" role="listitem">
+              <span class="gicon" aria-hidden="true">⚡</span>
+              <span>Fast Shipping</span>
+            </div>
+            <div class="guarantee-item" role="listitem">
+              <span class="gicon" aria-hidden="true">🛡️</span>
+              <span>Warranty Backed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /part-detail-content -->
+
+    <!-- ══════════════ RELATED PARTS ══════════════ -->
+    <section class="related-section" aria-labelledby="related-heading">
+      <p class="section-label">You May Also Like</p>
+      <h2 id="related-heading">Related <span class="text-gold">Parts</span></h2>
+      <div class="gold-line"></div>
+
+      <div class="swiper related-swiper" style="margin-top:2rem;" role="region" aria-label="Related parts">
+        <div class="swiper-wrapper" id="related-parts-wrapper">
+          <!-- Populated by slider.js -->
+        </div>
+        <div class="swiper-pagination related-pagination" style="position:static;margin-top:2rem;"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ══════════════ QUOTE MODAL ══════════════ -->
+<div class="modal-backdrop" id="quote-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal" style="position:relative;">
+    <button class="modal-close-btn" id="modal-close" aria-label="Close modal">✕</button>
+    <p class="section-label" style="margin-bottom:0.75rem;">Free · No Obligation</p>
+    <h3 id="modal-title">Request a Quote</h3>
+    <p style="font-size:0.9rem;color:var(--white-dim);margin-bottom:2rem;">We'll get back to you within 1 business day with pricing and availability.</p>
+    <form id="quote-form" novalidate>
+      <div style="margin-bottom:1rem;">
+        <label class="form-label" for="modal-part-name">Part</label>
+        <input type="text" id="modal-part-name" class="form-input" readonly aria-readonly="true">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+        <div>
+          <label class="form-label" for="modal-name">Your Name *</label>
+          <input type="text" id="modal-name" class="form-input" required placeholder="John Smith">
+        </div>
+        <div>
+          <label class="form-label" for="modal-phone">Phone</label>
+          <input type="tel" id="modal-phone" class="form-input" placeholder="(555) 000-0000">
+        </div>
+      </div>
+      <div style="margin-bottom:1rem;">
+        <label class="form-label" for="modal-email">Email Address *</label>
+        <input type="email" id="modal-email" class="form-input" required placeholder="john@email.com">
+      </div>
+      <div style="margin-bottom:1.5rem;">
+        <label class="form-label" for="modal-vehicle">Vehicle Details</label>
+        <input type="text" id="modal-vehicle" class="form-input" placeholder="e.g. 2019 BMW M3 F80">
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+        Send Quote Request →
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer role="contentinfo" style="background:var(--bg-secondary);border-top:1px solid var(--border-subtle);padding:3rem 0;">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">QA</div>
+      <div class="nav-logo-text"><span>Quality Auto</span><span>Premium Parts</span></div>
+    </a>
+    <p style="font-family:var(--font-condensed);font-size:0.75rem;letter-spacing:0.08em;color:rgba(240,237,232,0.3);">© 2025 Quality Auto Parts</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="../scripts/main.js"></script>
+<script src="../scripts/slider.js"></script>
+<script src="../scripts/part-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Contact Quality Auto & Tire Center in Kendall Park, NJ. Book an appointment, get a repair estimate, or call us at (732) 297-0500.">
+  <title>Contact & Appointments — Quality Auto & Tire Center | Kendall Park, NJ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ═══ DESIGN SYSTEM ═══ */
+    :root {
+      --gold: #C9A84C;
+      --gold-lt: #E2C06E;
+      --gold-dim: rgba(201, 168, 76, .14);
+      --bg-0: #080808;
+      --bg-1: #0f0f0f;
+      --bg-2: #131313;
+      --bg-3: #1a1a1a;
+      --white: #F0EDE8;
+      --w60: rgba(240, 237, 232, .6);
+      --w30: rgba(240, 237, 232, .3);
+      --w08: rgba(240, 237, 232, .08);
+      --border: rgba(201, 168, 76, .18);
+      --bsub: rgba(255, 255, 255, .07);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--bg-0);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: .04em;
+      color: var(--white);
+      line-height: 1.1;
+    }
+
+    p {
+      color: var(--w60);
+      font-weight: 300;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-0);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 3px;
+    }
+
+    /* ═══ UTILITIES ═══ */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section {
+      padding: 6rem 0;
+    }
+
+    .text-gold {
+      color: var(--gold);
+    }
+
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ═══ BUTTONS ═══ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .85rem 2rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: all .35s;
+      border-radius: 4px;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #000;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-lt);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(201, 168, 76, .35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    /* ═══ PAGE OVERLAY ═══ */
+    #page-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-0);
+      z-index: 9999;
+      pointer-events: none;
+      transition: opacity .5s;
+    }
+
+    /* ═══ NAVBAR ═══ */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(8, 8, 8, .92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, .04);
+      transition: border-color .35s;
+    }
+
+    #navbar.scrolled {
+      border-bottom-color: var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+
+    .nav-logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--gold);
+      color: #000;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 3px;
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .nav-logo-text span:first-child {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: .95rem;
+      letter-spacing: .08em;
+      color: var(--white);
+    }
+
+    .nav-logo-text span:last-child {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .65rem;
+      letter-spacing: .15em;
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .8rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--w60);
+      transition: color .2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--white);
+    }
+
+    .nav-cta {
+      display: flex;
+      gap: .75rem;
+      align-items: center;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--white);
+      transition: all .3s;
+    }
+
+    .hamburger.open span:first-child {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:last-child {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: 70px;
+      right: 0;
+      bottom: 0;
+      width: 280px;
+      z-index: 900;
+      background: var(--bg-2);
+      border-left: 1px solid var(--bsub);
+      display: flex;
+      flex-direction: column;
+      padding: 2rem 1.5rem;
+      gap: .5rem;
+      transform: translateX(100%);
+      transition: transform .35s;
+    }
+
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    .mobile-menu a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .85rem 0;
+      border-bottom: 1px solid var(--bsub);
+      display: flex;
+      justify-content: space-between;
+      color: var(--w60);
+    }
+
+    .mobile-menu a:hover {
+      color: var(--gold);
+    }
+
+    .mobile-menu-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .6);
+      z-index: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .35s;
+    }
+
+    .mobile-menu-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .mobile-menu-footer {
+      margin-top: auto;
+      padding-top: 1.5rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .75rem;
+      color: var(--w30);
+    }
+
+    /* ═══ HERO ═══ */
+    .contact-hero {
+      padding: 9rem 0 5rem;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--bsub);
+    }
+
+    .contact-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 50% 80% at 50% -20%, rgba(201, 168, 76, .14) 0%, transparent 70%),
+        radial-gradient(ellipse 80% 40% at 50% 100%, rgba(8, 8, 8, .9), transparent);
+    }
+
+    .contact-hero .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .8rem;
+      letter-spacing: .08em;
+      color: var(--w60);
+      margin-bottom: 2rem;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--gold);
+    }
+
+    .breadcrumb-sep {
+      color: var(--border);
+    }
+
+    /* ═══ CONTACT GRID ═══ */
+    .contact-section {
+      padding: 6rem 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    /* ═══ CONTACT INFO ═══ */
+    .contact-info-list {
+      margin-top: 2rem;
+    }
+
+    .contact-info-item {
+      display: flex;
+      gap: 1.25rem;
+      padding: 1.4rem 0;
+      border-bottom: 1px solid var(--bsub);
+    }
+
+    .contact-info-item:first-child {
+      border-top: 1px solid var(--bsub);
+    }
+
+    .contact-info-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .contact-info-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .68rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: .3rem;
+    }
+
+    .contact-info-value {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .95rem;
+      letter-spacing: .04em;
+      color: var(--white);
+    }
+
+    .contact-info-value a:hover {
+      color: var(--gold);
+    }
+
+    /* ═══ HOURS ═══ */
+    .hours-grid {
+      margin-top: 2rem;
+      background: var(--bg-2);
+      border: 1px solid var(--bsub);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: .85rem 1.25rem;
+      border-bottom: 1px solid var(--bsub);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .85rem;
+      letter-spacing: .04em;
+    }
+
+    .hours-row:last-child {
+      border-bottom: none;
+    }
+
+    .hours-row .day {
+      color: var(--w60);
+    }
+
+    .hours-row .time {
+      color: var(--white);
+    }
+
+    .hours-row.today {
+      background: var(--gold-dim);
+    }
+
+    .hours-row.today .day {
+      color: var(--gold);
+    }
+
+    /* ═══ MAP ═══ */
+    .map-wrap {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--bsub);
+      margin-top: 2rem;
+      height: 220px;
+      background: var(--bg-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: .5rem;
+      color: var(--w60);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .85rem;
+      letter-spacing: .08em;
+    }
+
+    /* ═══ FORM ═══ */
+    .contact-form-wrap {
+      background: var(--bg-2);
+      border: 1px solid var(--bsub);
+      border-radius: 10px;
+      padding: 3rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+
+    .form-group.full {
+      grid-column: 1/-1;
+    }
+
+    .form-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .72rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--w60);
+    }
+
+    .form-input {
+      background: var(--bg-3);
+      border: 1px solid var(--bsub);
+      color: var(--white);
+      padding: .85rem 1.2rem;
+      font-family: 'Barlow', sans-serif;
+      font-size: .9rem;
+      width: 100%;
+      border-radius: 4px;
+      outline: none;
+      transition: border-color .2s;
+    }
+
+    .form-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201, 168, 76, .1);
+    }
+
+    .form-input::placeholder {
+      color: rgba(240, 237, 232, .25);
+    }
+
+    .form-select {
+      background: var(--bg-3);
+      border: 1px solid var(--bsub);
+      color: var(--white);
+      padding: .85rem 1.2rem;
+      font-family: 'Barlow', sans-serif;
+      font-size: .9rem;
+      width: 100%;
+      border-radius: 4px;
+      outline: none;
+      transition: border-color .2s;
+      cursor: pointer;
+    }
+
+    .form-select:focus {
+      border-color: var(--gold);
+    }
+
+    .form-select option {
+      background: var(--bg-3);
+    }
+
+    textarea.form-input {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    /* Validation */
+    .form-group.has-error .form-input,
+    .form-group.has-error .form-select {
+      border-color: #e74c3c;
+    }
+
+    .form-group.is-valid .form-input {
+      border-color: #4ade80;
+    }
+
+    .field-error {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .72rem;
+      letter-spacing: .05em;
+      color: #e74c3c;
+      display: none;
+    }
+
+    .form-group.has-error .field-error {
+      display: block;
+    }
+
+    /* Checkbox */
+    .form-checkbox-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      cursor: pointer;
+    }
+
+    .form-checkbox-wrap input {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--bg-3);
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 2px;
+      position: relative;
+      transition: all .2s;
+    }
+
+    .form-checkbox-wrap input:checked {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .form-checkbox-wrap input:checked::after {
+      content: '✓';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 11px;
+      color: #000;
+      font-weight: 700;
+    }
+
+    .form-checkbox-wrap label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .82rem;
+      letter-spacing: .04em;
+      color: var(--w60);
+      cursor: pointer;
+      line-height: 1.5;
+    }
+
+    /* Success state */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .form-success.show {
+      display: block;
+    }
+
+    .form-success h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      margin: .5rem 0;
+    }
+
+    .form-success p {
+      color: var(--w60);
+    }
+
+    .success-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    /* Social links */
+    .social-link {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--bsub);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .85rem;
+      color: var(--w60);
+      transition: all .2s;
+    }
+
+    .social-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    /* ═══ FOOTER ═══ */
+    footer {
+      background: var(--bg-1);
+      border-top: 1px solid var(--bsub);
+      padding: 3rem 0;
+    }
+
+    .footer-simple {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-nav {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .footer-nav a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .8rem;
+      letter-spacing: .1em;
+      color: rgba(240, 237, 232, .35);
+      transition: color .2s;
+    }
+
+    .footer-nav a:hover {
+      color: var(--gold);
+    }
+
+    .footer-copy {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .72rem;
+      letter-spacing: .08em;
+      color: rgba(240, 237, 232, .25);
+    }
+
+    @media(max-width:900px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width:768px) {
+
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .footer-simple {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="page-overlay" style="opacity:1;"></div>
+
+  <!-- ══ NAVBAR ══ -->
+  <nav id="navbar" role="navigation" aria-label="Main Navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-icon">QA</div>
+        <div class="nav-logo-text"><span>Quality Auto</span><span>& Tire Center</span></div>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="parts.html">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="tel:7322970500" class="btn btn-outline" style="padding:.6rem 1.4rem;font-size:.73rem;">📞 (732)
+          297-0500</a>
+        <a href="contact.html" class="btn btn-primary" style="padding:.6rem 1.4rem;font-size:.73rem;">Book Now</a>
+      </div>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation"
+        aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu-overlay" id="mobile-overlay"></div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Home <span>→</span></a>
+    <a href="parts.html">Services <span>→</span></a>
+    <a href="about.html">About <span>→</span></a>
+    <a href="contact.html">Contact <span>→</span></a>
+    <div class="mobile-menu-footer">
+      <p>Quality Auto & Tire Center © 2025</p>
+      <p style="color:var(--gold);margin-top:.25rem;">📞 (732) 297-0500</p>
+    </div>
+  </div>
+
+  <!-- ══ HERO ══ -->
+  <header class="contact-hero" aria-labelledby="contact-page-title">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep">/</span>
+        <span aria-current="page">Contact</span>
+      </nav>
+      <p class="section-label" style="margin-top:.5rem;">Reach Us</p>
+      <h1 id="contact-page-title" style="font-size:clamp(3.5rem,8vw,7rem);line-height:.92;margin-bottom:1rem;">
+        Let's <span class="text-gold">Book Your Service.</span>
+      </h1>
+      <p style="font-size:1.05rem;max-width:480px;color:var(--w60);line-height:1.8;">Call us, book online, or send us a
+        message. Our team at 3078 NJ-27 is ready to get your vehicle back in top shape.</p>
+    </div>
+  </header>
+
+  <!-- ══ CONTACT SECTION ══ -->
+  <main role="main">
+    <section class="contact-section">
+      <div class="container">
+        <div class="contact-grid">
+
+          <!-- INFO COLUMN -->
+          <div class="reveal">
+            <p class="section-label">Get In Touch</p>
+            <h3 style="font-size:2rem;margin-bottom:.5rem;">We're Here to <span class="text-gold">Help</span></h3>
+            <p style="font-size:.9rem;max-width:320px;">Stop by, call, or schedule online. We respond to messages within
+              a few hours.</p>
+
+            <div class="contact-info-list">
+              <div class="contact-info-item">
+                <div class="contact-info-icon">📞</div>
+                <div>
+                  <span class="contact-info-label">Phone</span>
+                  <div class="contact-info-value"><a href="tel:7322970500">(732) 297-0500</a></div>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <div class="contact-info-icon">📍</div>
+                <div>
+                  <span class="contact-info-label">Shop Address</span>
+                  <div class="contact-info-value">
+                    <a href="https://maps.google.com/?q=3078+NJ-27+Kendall+Park+NJ+08824" target="_blank"
+                      rel="noopener">3078 NJ-27, Kendall Park, NJ 08824</a>
+                  </div>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <div class="contact-info-icon">🌐</div>
+                <div>
+                  <span class="contact-info-label">Website</span>
+                  <div class="contact-info-value"><a href="https://qualityauto.org" target="_blank"
+                      rel="noopener">qualityauto.org</a></div>
+                </div>
+              </div>
+            </div>
+
+            <p class="section-label" style="margin-top:2.5rem;margin-bottom:.75rem;">Business Hours</p>
+            <div class="hours-grid" aria-label="Business hours">
+              <div class="hours-row" id="hours-mf"><span class="day">Monday – Friday</span><span class="time">8:00 AM –
+                  6:00 PM</span></div>
+              <div class="hours-row" id="hours-sat"><span class="day">Saturday</span><span class="time">8:00 AM – 3:00
+                  PM</span></div>
+              <div class="hours-row"><span class="day">Sunday</span><span class="time">Closed</span></div>
+            </div>
+
+            <div class="map-wrap" role="region" aria-label="Shop location">
+              <span style="font-size:2rem;" aria-hidden="true">📍</span>
+              <span>3078 NJ-27, Kendall Park, NJ 08824</span>
+              <a href="https://maps.google.com/?q=3078+NJ-27+Kendall+Park+NJ+08824" target="_blank" rel="noopener"
+                style="font-size:.75rem;color:var(--gold);">Get Directions →</a>
+            </div>
+
+            <p class="section-label" style="margin-top:2.5rem;margin-bottom:.75rem;">Follow Us</p>
+            <div style="display:flex;gap:.75rem;">
+              <a href="#" class="social-link" aria-label="Facebook">f</a>
+              <a href="#" class="social-link" aria-label="Instagram">in</a>
+              <a href="#" class="social-link" aria-label="YouTube">▶</a>
+              <a href="#" class="social-link" aria-label="Twitter/X">𝕏</a>
+            </div>
+          </div>
+
+          <!-- FORM COLUMN -->
+          <div class="contact-form-wrap reveal" style="transition-delay:.15s;">
+            <!-- Success -->
+            <div class="form-success" id="form-success" role="alert">
+              <span class="success-icon">✅</span>
+              <h3>Message Sent!</h3>
+              <p>Thank you for reaching out. Our team will get back to you within 2–4 business hours.</p>
+              <button onclick="resetForm()" class="btn btn-outline" style="margin-top:1.5rem;">Send Another
+                Message</button>
+            </div>
+
+            <!-- Form -->
+            <div id="contact-form-inner">
+              <p class="section-label" style="margin-bottom:.75rem;">Send Us a Message</p>
+              <h3 style="font-size:1.8rem;margin-bottom:.25rem;">Book an <span class="text-gold">Appointment</span></h3>
+              <p style="font-size:.85rem;margin-bottom:2rem;">Fill out the form below and we'll confirm your appointment
+                within a few hours.</p>
+
+              <form id="contact-form" novalidate>
+                <div class="form-grid">
+                  <div class="form-group" id="group-name">
+                    <label class="form-label" for="contact-name">Full Name *</label>
+                    <input type="text" id="contact-name" name="name" class="form-input" placeholder="John Smith"
+                      required autocomplete="name">
+                    <span class="field-error" id="error-name">Please enter your name.</span>
+                  </div>
+                  <div class="form-group" id="group-email">
+                    <label class="form-label" for="contact-email">Email Address *</label>
+                    <input type="email" id="contact-email" name="email" class="form-input" placeholder="john@email.com"
+                      required autocomplete="email">
+                    <span class="field-error" id="error-email">Please enter a valid email.</span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="contact-phone">Phone Number</label>
+                    <input type="tel" id="contact-phone" name="phone" class="form-input" placeholder="(555) 000-0000"
+                      autocomplete="tel">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="contact-type">Service Needed</label>
+                    <select id="contact-type" name="type" class="form-select">
+                      <option value="">Select a service...</option>
+                      <option value="brakes">Brake Repair &amp; Replacement</option>
+                      <option value="tires">Tire Service &amp; Installation</option>
+                      <option value="oil">Oil Change</option>
+                      <option value="inspection">NJ State Inspection</option>
+                      <option value="diagnostics">Computer Diagnostics / Check Engine</option>
+                      <option value="ac">Auto AC Service</option>
+                      <option value="battery">Battery Replacement</option>
+                      <option value="shocks">Shocks &amp; Struts</option>
+                      <option value="transmission">Transmission Service</option>
+                      <option value="general">Other / General Inquiry</option>
+                    </select>
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="contact-vehicle">Vehicle Details</label>
+                    <input type="text" id="contact-vehicle" name="vehicle" class="form-input"
+                      placeholder="Year, Make, Model (e.g. 2018 Toyota Camry)">
+                  </div>
+                  <div class="form-group full" id="group-message">
+                    <label class="form-label" for="contact-message">Message *</label>
+                    <textarea id="contact-message" name="message" class="form-input"
+                      placeholder="Describe the service you need, any symptoms, or questions you have..."
+                      required></textarea>
+                    <span class="field-error" id="error-message">Please include a message.</span>
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-checkbox-wrap">
+                      <input type="checkbox" id="contact-consent" required>
+                      <label for="contact-consent">I agree to be contacted by Quality Auto &amp; Tire Center regarding
+                        my inquiry. We respect your privacy and never share your information.</label>
+                    </label>
+                  </div>
+                  <div class="form-group full">
+                    <button type="submit" class="btn btn-primary"
+                      style="width:100%;justify-content:center;padding:1rem;" id="submit-btn">Send Message →</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══ FOOTER ══ -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-simple">
+        <a href="index.html" class="nav-logo">
+          <div class="nav-logo-icon">QA</div>
+          <div class="nav-logo-text"><span>Quality Auto</span><span>& Tire Center</span></div>
+        </a>
+        <nav class="footer-nav" aria-label="Footer links">
+          <a href="index.html">Home</a>
+          <a href="parts.html">Services</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <p class="footer-copy">© 2025 Quality Auto &amp; Tire Center — 3078 NJ-27, Kendall Park, NJ 08824</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    'use strict';
+    /* Page fade in */
+    const overlay = document.getElementById('page-overlay');
+    window.addEventListener('load', () => setTimeout(() => { overlay.style.opacity = '0'; overlay.style.pointerEvents = 'none'; }, 80));
+    /* Navbar */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 60), { passive: true });
+    /* Mobile menu */
+    const btn = document.getElementById('hamburger-btn');
+    const mmenu = document.getElementById('mobile-menu');
+    const mobOvr = document.getElementById('mobile-overlay');
+    if (btn && mmenu) {
+      const openM = () => { btn.classList.add('open'); mmenu.classList.add('open'); mobOvr && mobOvr.classList.add('open'); document.body.style.overflow = 'hidden'; btn.setAttribute('aria-expanded', 'true'); };
+      const closeM = () => { btn.classList.remove('open'); mmenu.classList.remove('open'); mobOvr && mobOvr.classList.remove('open'); document.body.style.overflow = ''; btn.setAttribute('aria-expanded', 'false'); };
+      btn.addEventListener('click', () => btn.classList.contains('open') ? closeM() : openM());
+      mobOvr && mobOvr.addEventListener('click', closeM);
+      mmenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeM));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeM(); });
+    }
+    /* Page transitions */
+    document.querySelectorAll('a[href]').forEach(a => {
+      const href = a.getAttribute('href');
+      if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('http') || a.target === '_blank') return;
+      a.addEventListener('click', e => { e.preventDefault(); overlay.style.opacity = '1'; overlay.style.pointerEvents = 'all'; setTimeout(() => { window.location.href = href; }, 450); });
+    });
+    /* Scroll reveal */
+    const rObs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); rObs.unobserve(e.target); } }); }, { threshold: .1 });
+    document.querySelectorAll('.reveal').forEach(el => rObs.observe(el));
+    /* Today highlight */
+    const day = new Date().getDay();
+    if (day >= 1 && day <= 5) document.getElementById('hours-mf')?.classList.add('today');
+    if (day === 6) document.getElementById('hours-sat')?.classList.add('today');
+    /* Form validation */
+    const fields = {
+      'contact-name': { group: 'group-name', validate: v => v.trim().length >= 2, error: 'error-name' },
+      'contact-email': { group: 'group-email', validate: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), error: 'error-email' },
+      'contact-message': { group: 'group-message', validate: v => v.trim().length >= 10, error: 'error-message' }
+    };
+    Object.entries(fields).forEach(([id, cfg]) => {
+      const input = document.getElementById(id);
+      if (!input) return;
+      const group = document.getElementById(cfg.group);
+      const validate = () => {
+        const valid = cfg.validate(input.value);
+        group.classList.toggle('has-error', !valid);
+        group.classList.toggle('is-valid', valid);
+        return valid;
+      };
+      input.addEventListener('blur', validate);
+      input.addEventListener('input', () => { if (group.classList.contains('has-error')) validate(); });
+    });
+    document.getElementById('contact-form')?.addEventListener('submit', e => {
+      e.preventDefault();
+      let valid = true;
+      Object.keys(fields).forEach(id => {
+        const input = document.getElementById(id);
+        const cfg = fields[id];
+        const group = document.getElementById(cfg.group);
+        const ok = cfg.validate(input.value);
+        group.classList.toggle('has-error', !ok);
+        group.classList.toggle('is-valid', ok);
+        if (!ok) valid = false;
+      });
+      const consent = document.getElementById('contact-consent');
+      if (!consent.checked) { valid = false; consent.focus(); }
+      if (!valid) return;
+      const submitBtn = document.getElementById('submit-btn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      setTimeout(() => {
+        document.getElementById('contact-form-inner').style.display = 'none';
+        document.getElementById('form-success').classList.add('show');
+      }, 1500);
+    });
+    function resetForm() {
+      document.getElementById('contact-form').reset();
+      document.getElementById('contact-form-inner').style.display = '';
+      document.getElementById('form-success').classList.remove('show');
+      const sb = document.getElementById('submit-btn');
+      sb.disabled = false;
+      sb.textContent = 'Send Message →';
+      document.querySelectorAll('.form-group').forEach(g => g.classList.remove('has-error', 'is-valid'));
+    }
+  </script>
+</body>
+
+</html>
